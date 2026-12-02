@@ -314,8 +314,8 @@
 
           <form id="quoteForm" class="mt-8 bg-surface border border-line rounded-xl p-6 space-y-5">
             <div>
-              <label for="produk" class="block text-sm font-medium mb-2">Pilih Produk</label>
-              <select id="produk" required class="w-full min-h-[48px] px-4 rounded-md bg-base border border-line focus:border-amber focus:outline-none">
+              <label for="produkSel" class="block text-sm font-medium mb-2">Pilih Produk</label>
+              <select id="produkSel" required class="w-full min-h-[48px] px-4 rounded-md bg-base border border-line focus:border-amber focus:outline-none">
                 <option>Biosolar Industri B50</option>
                 <option>Marine Gas Oil (MGO)</option>
               </select>
@@ -347,7 +347,7 @@
           <ul class="bg-surface border border-line rounded-xl divide-y divide-line">
             <li><a data-wa="general" class="flex items-center gap-4 p-5 hover:text-amber"><i data-lucide="message-circle" class="w-5 h-5 text-amber"></i><span><span class="block text-xs text-muted">WhatsApp</span><span data-cfg="phoneDisplay"></span></span></a></li>
             <li><a data-link="tel" class="flex items-center gap-4 p-5 hover:text-amber"><i data-lucide="phone" class="w-5 h-5 text-amber"></i><span><span class="block text-xs text-muted">Telepon</span><span data-cfg="phoneDisplay"></span></span></a></li>
-            <li><a data-link="instagram" target="_blank" rel="noopener" class="flex items-center gap-4 p-5 hover:text-amber"><i data-lucide="instagram" class="w-5 h-5 text-amber"></i><span><span class="block text-xs text-muted">Instagram</span><span data-cfg="instagramHandle"></span></span></a></li>
+            <li><a data-link="instagram" target="_blank" rel="noopener" class="flex items-center gap-4 p-5 hover:text-amber"><svg viewBox="0 0 24 24" class="w-5 h-5 text-amber" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><span class="block text-xs text-muted">Instagram</span><span data-cfg="instagramHandle"></span></span></a></li>
             <li><a data-link="email" class="flex items-center gap-4 p-5 hover:text-amber"><i data-lucide="mail" class="w-5 h-5 text-amber"></i><span><span class="block text-xs text-muted">Email</span><span data-cfg="email"></span></span></a></li>
             <li class="flex items-center gap-4 p-5"><i data-lucide="building-2" class="w-5 h-5 text-amber shrink-0"></i><span><span class="block text-xs text-muted">Perusahaan</span><span data-cfg="companyName"></span></span></li>
             <li class="flex items-center gap-4 p-5"><i data-lucide="clock" class="w-5 h-5 text-amber shrink-0"></i><span><span class="block text-xs text-muted">Jam Operasional</span>24/7 • <span data-cfg="minOrder"></span></span></li>
@@ -438,8 +438,10 @@
     document.getElementById('quoteForm').addEventListener('submit', e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
-      const msg = `Halo, saya mau cek harga BBM.\n- Produk: ${v('produk')}\n- Jalur: ${v('jalurSel')}\n- Estimasi Volume: ${v('volume')}\n- Lokasi/Kapal: ${v('lokasi')}`;
-      window.open(waLink(msg), '_blank', 'noopener');
+      const msg = `Halo, saya mau cek harga BBM.\n- Produk: ${v('produkSel')}\n- Jalur: ${v('jalurSel')}\n- Estimasi Volume: ${v('volume')}\n- Lokasi/Kapal: ${v('lokasi')}`;
+      const w = window.open(waLink(msg), '_blank');
+      if (w) w.opener = null;
+      else location.href = waLink(msg); // popup diblokir / in-app browser
     });
 
     const menuBtn = document.getElementById('menuBtn');
